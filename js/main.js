@@ -18,6 +18,11 @@
       if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); btn.focus(); }
     });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    var away = function (e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !btn.contains(e.target)) setMenu(false);
+    };
+    document.addEventListener('focusin', away);
+    document.addEventListener('pointerdown', away);
   }
 
   // Footer year

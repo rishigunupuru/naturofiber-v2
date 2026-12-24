@@ -180,7 +180,14 @@
     checks.forEach(function (check) {
       var input = document.getElementById(check.id);
       input.addEventListener('input', function () {
-        if (input.getAttribute('aria-invalid') === 'true' && !check.test(input.value.trim())) mark(check, '');
+        if (input.getAttribute('aria-invalid') === 'true' && !check.test(input.value.trim())) {
+          mark(check, '');
+          // Keep the summary line in step: name only the fields that still need attention.
+          var left = checks.filter(function (c) {
+            return document.getElementById(c.id).getAttribute('aria-invalid') === 'true';
+          });
+          say(left.length ? list(left.map(function (c) { return c.word; })) : '');
+        }
       });
     });
 

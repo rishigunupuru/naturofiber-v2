@@ -1,9 +1,14 @@
+<script>
 /* Applications page: the industry picker. Plain JavaScript, no libraries.
 
    The page already holds all five industry blocks. This script adds a list of
    industry buttons (a tab list) beside them and shows one block at a time.
    The id on each block's heading is its address: applications.html#automotive
-   opens the Automotive block. */
+   opens the Automotive block.
+
+   It is written into the page directly after the blocks (not loaded as a file
+   at the end) so that it runs before the browser first draws them. Otherwise
+   the five blocks show as a long list and then jump into the picker. */
 (function () {
   'use strict';
 
@@ -140,3 +145,4 @@
     titles[index].scrollIntoView();
   });
 })();
+</script>

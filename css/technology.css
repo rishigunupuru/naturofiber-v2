@@ -8,8 +8,6 @@
 .tech-route-text h3 { font-size: clamp(1.375rem, 2.1vw, 1.625rem); line-height: 1.18; letter-spacing: -0.012em; }
 @media (max-width: 820px) { .tech-route { grid-template-columns: 1fr; } }
 
-/* The strips photo has a transparent background, so it needs no backing colour */
-.tech-strips img { background: none; border-radius: 0; }
 .tech-strips figcaption { max-width: 36em; }
 
 /* Cross-section drawing of the hybrid laminate */
@@ -36,15 +34,15 @@ svg.tech-ply-kenaf { height: 36px; max-width: none; }
 @media (max-width: 900px) { .tech-aside { grid-template-columns: 1fr; } }
 
 /* Key technical features: six names, nothing else.
-   The hairline is --grey at 40% on --mist, because --line is too faint on the mist background. */
+   The hairline is --line-strong, because --line is too faint on the mist background. */
 .tech-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 48px); }
-.tech-names > li { padding-block: 20px; border-top: 1px solid #cdd1d4; font-size: 1.25rem; font-weight: 600; font-stretch: 108%; line-height: 1.25; letter-spacing: -0.005em; }
+.tech-names > li { padding-block: 20px; border-top: 1px solid var(--line-strong); font-size: 1.25rem; font-weight: 600; font-stretch: 108%; line-height: 1.25; letter-spacing: -0.005em; }
 .tech-names > li:nth-child(-n+2) { border-top: 2px solid var(--slate); }
 .tech-names > li:nth-last-child(-n+2) { padding-bottom: 0; }
 @media (max-width: 560px) {
   .tech-names { grid-template-columns: 1fr; }
   .tech-names > li { padding-block: 16px; font-size: 1.1875rem; }
-  .tech-names > li:nth-child(2) { border-top: 1px solid #cdd1d4; }
+  .tech-names > li:nth-child(2) { border-top: 1px solid var(--line-strong); }
   .tech-names > li:nth-last-child(2) { padding-bottom: 16px; }
 }
 
@@ -84,6 +82,17 @@ svg.tech-ply-kenaf { height: 36px; max-width: none; }
 @media (hover: hover) { .tech-switch button:hover { background: var(--mist); color: var(--slate); } }
 .tech-switch button[aria-pressed="true"] { background: var(--slate); color: var(--white); }
 .tech-switch button:focus-visible { z-index: 1; border-radius: 4px; }
+/* Very narrow phones: narrower letters, so "Conventional" stays inside its button at the same 15 px size.
+   The focus ring sits closer, so it does not reach the first letter of the next label. */
+@media (max-width: 350px) {
+  .tech-switch button { padding-inline: 2px; font-stretch: 88%; }
+  .tech-switch button:focus-visible { outline-offset: 1px; }
+}
+/* Windows high-contrast mode removes background colours, so the chosen button is marked with the system
+   highlight colours. Its focus ring is set to the system colour too, as on the other two buttons. */
+@media (forced-colors: active) {
+  .tech-switch button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; outline-color: Highlight; }
+}
 
 @media (max-width: 759px) {
   .tech-table { font-size: 0.9375rem; }
@@ -95,7 +104,10 @@ svg.tech-ply-kenaf { height: 36px; max-width: none; }
 
   /* With the script: parameter names on the left, the chosen approach on the right.
      The three answers share one grid cell, so a row keeps its height when the choice changes. */
-  .tech-js .tech-switch-bar { display: block; position: sticky; top: 64px; z-index: 5; padding-block: 8px; background: var(--mist); }
+  .tech-js .tech-switch-bar { display: block; position: sticky; top: calc(var(--header-h) - 1px); z-index: 5; padding-block: 8px; background: var(--mist); }
+  /* The stuck bar holds its buttons 11 px below the header. The shared scroll margin for focused controls
+     asks for 16 px, which a stuck button can never reach, so the page crept up at every arrow key. */
+  .tech-switch button { scroll-margin-top: calc(var(--header-h) + 8px); }
   .tech-js .tech-table tr { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 14fr); }
   .tech-js .tech-table tr > * { grid-row: 1; grid-column: 1; }
   .tech-js .tech-table tr > [data-col] { grid-column: 2; visibility: hidden; }

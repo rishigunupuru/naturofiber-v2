@@ -1,0 +1,121 @@
+/* Home page only: the animated laminate graphic in the hero (markup and script are in _build/partials/laminate.html). */
+.nf-laminate {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 640px;
+  min-width: 0;
+  box-sizing: border-box;
+  background: transparent;
+  color: #2E3A46;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.nf-laminate *,
+.nf-laminate *::before,
+.nf-laminate *::after { box-sizing: border-box; }
+
+.nf-laminate .nfl-switch {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  margin: 0;
+  border: 1px solid #DADFE3;
+  border-radius: 6px;
+  background: #FFFFFF;
+  visibility: hidden; /* shown once the script is running */
+}
+.nf-laminate[data-nfl-ready] .nfl-switch { visibility: visible; }
+.nf-laminate .nfl-switch button {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: #5B6672;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .16s ease, color .16s ease;
+}
+.nf-laminate .nfl-switch button:hover { color: #2E3A46; background: #F1F3F4; }
+.nf-laminate .nfl-switch button[aria-pressed="true"] {
+  background: #2E3A46;
+  color: #FFFFFF;
+}
+.nf-laminate .nfl-switch button:focus-visible {
+  outline: 3px solid #7A5F2E;
+  outline-offset: 3px;
+  border-radius: 4px;
+  z-index: 1;
+}
+@media (max-width: 600px) {
+  .nf-laminate .nfl-switch { display: flex; }
+  .nf-laminate .nfl-switch button { flex: 1 1 0; padding: 0 8px; }
+}
+
+.nf-laminate .nfl-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 60;
+  margin: 18px 0 8px;
+}
+.nf-laminate .nfl-stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.nf-laminate .nfl-label {
+  fill: #2E3A46;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 600;
+}
+.nf-laminate .nfl-sublabel {
+  fill: #5B6672;
+  font-family: "Archivo", system-ui, sans-serif;
+  font-weight: 400;
+}
+.nf-laminate .nfl-leader {
+  fill: none;
+  stroke: #979DA3;
+  stroke-width: 1;
+}
+
+.nf-laminate noscript .nfl-note { margin-bottom: 2px; color: #2E3A46; }
+.nf-laminate .nfl-note {
+  margin: 0 0 14px;
+  color: #5B6672;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.nf-laminate figcaption {
+  display: grid;
+  margin: 0;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid #B8975A;
+  max-width: 34em;
+  color: #5B6672;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.nf-laminate figcaption > * { grid-area: 1 / 1; margin: 0; }
+.nf-laminate .nfl-sizer { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .nf-laminate .nfl-switch button { transition: none; }
+}
+
+/* High-contrast mode removes background colours, so mark the chosen option another way */
+@media (forced-colors: active) {
+  .nf-laminate .nfl-switch button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; outline-color: Highlight; }
+}

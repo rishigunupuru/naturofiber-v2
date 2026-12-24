@@ -35,25 +35,25 @@
 .prod-body p { max-width: 30em; }
 .prod-what { font-size: clamp(1.0625rem, 1.5vw, 1.1875rem); line-height: 1.5; max-width: 26em; }
 .prod-body .btn { margin-top: 10px; padding-block: 10px; line-height: 1.25; }
-.prod-media { grid-area: media; align-self: start; }
+/* Two picture widths only, so the picture column keeps a clean edge. The two landscape photos fill the column,
+   up to 556 px: the rebar photo is 500 px wide and should not be enlarged by more than about 11%. */
+.prod-media { grid-area: media; align-self: start; max-width: 556px; }
+/* The squarer pictures and the drawings share one narrower width, which limits their height */
+.prod-media-sections, .prod-media-grids, .prod-media2, .prod-drawing { max-width: 380px; }
 
-/* Each picture is shown no larger than its real resolution allows */
-.prod-media-rebars { max-width: 500px; }
 .prod-media-rebars img { aspect-ratio: 500 / 364; }
-.prod-media-sections { max-width: 340px; }
 .prod-media-sections img { aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 73%; }   /* trims empty backdrop above and below */
 .prod-plate { background: var(--mist); border-radius: 4px; overflow: hidden; }
 .prod-plate img { background: none; border-radius: 0; mix-blend-mode: multiply; }   /* the white studio backdrop takes the plate colour */
-.prod-media-grids { max-width: 380px; }
 .prod-media-grids img { aspect-ratio: 800 / 752; }
 
 /* Plates has two pictures: each one sits beside the sentence it belongs to */
 .prod-item-plates { grid-template-rows: auto 1fr auto; grid-template-areas: "head media" "body media" "body2 media2"; }
-.prod-media2 { grid-area: media2; align-self: start; max-width: 380px; margin-top: 20px; }
+.prod-media2 { grid-area: media2; align-self: start; margin-top: 20px; }
 .prod-body2 { grid-area: body2; margin-top: 20px; }
 
-/* Line drawings for the groups that have no photo yet (same style as the home page icons) */
-.prod-drawing { max-width: 360px; }
+/* Line drawings for the groups that have no photo yet (same style as the home page icons).
+   Each viewBox is cut to the drawing, so the lines start at the edges of the figure as a photo does. */
 .prod-drawing svg { width: 100%; height: auto; fill: none; stroke: var(--slate); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 .prod-drawing path { vector-effect: non-scaling-stroke; }
 .prod-drawing .g { stroke: var(--kenaf); }
@@ -62,9 +62,7 @@
   .prod-item { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "media" "body"; row-gap: 22px; }
   .prod-item-plates { grid-template-areas: "head" "media" "body" "media2" "body2"; }
   .prod-media2, .prod-body2 { margin-top: 0; }
-  .prod-media-sections { max-width: 300px; }
-  .prod-media-grids { max-width: 280px; }
-  .prod-drawing { max-width: 260px; }
+  .prod-media-sections, .prod-media-grids, .prod-media2, .prod-drawing { max-width: 300px; }
 }
 
 /* Custom development: text and button on the left, planned supply on the right.
@@ -83,7 +81,7 @@
 .prod-custom-cta { grid-area: cta; }
 .prod-supply { grid-area: supply; }
 .prod-supply h3 { padding-bottom: 14px; border-bottom: 2px solid var(--slate); }
-.prod-supply li { padding-block: 16px; border-bottom: 1px solid #cfd5da; font-size: 1.125rem; font-weight: 600; font-stretch: 108%; line-height: 1.3; }   /* hairline a touch darker than --line so it shows on the mist background */
+.prod-supply li { padding-block: 16px; border-bottom: 1px solid var(--line-strong); font-size: 1.125rem; font-weight: 600; font-stretch: 108%; line-height: 1.3; }   /* the stronger hairline shows on the mist background */
 @media (max-width: 720px) {
   .prod-custom-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "text" "supply" "cta"; row-gap: 28px; }
 }

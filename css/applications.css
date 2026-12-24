@@ -20,6 +20,14 @@
 .app-parts li:first-child { padding-top: 0; }
 .app-parts li:last-child { padding-bottom: 0; }
 
+/* JavaScript is on (html.js) but the picker script has not run yet. The script sits directly
+   after the blocks, so the browser hardly ever draws the page at this moment. When it does
+   (the page arrives in two pieces), keep the blocks out of sight, so they do not show as a
+   long list and then jump into the picker. An animation does the hiding on purpose: if the
+   script never runs, the list still appears by itself after three seconds. */
+html.js .app-explorer:not(.app-js) { animation: app-wait 3s step-end both; }
+@keyframes app-wait { from { visibility: hidden; } to { visibility: visible; } }
+
 /* ---- With the script: industry buttons on the left, one block on the right ---- */
 .app-js { display: grid; grid-template-columns: minmax(0, clamp(15rem, 30%, 21rem)) minmax(0, 1fr); border-top: 2px solid var(--slate); }
 
@@ -40,7 +48,7 @@
 .app-tab[aria-selected="true"]::before { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: 6px; background: var(--kenaf); }
 .app-tab:focus-visible { z-index: 1; }
 
-.app-js .app-panels { --app-rule: #e0d3b6; display: grid; border-top: 0; background: var(--kenaf-tint); border-radius: 0 0 4px 0; }
+.app-js .app-panels { --app-rule: var(--kenaf-line); display: grid; border-top: 0; background: var(--kenaf-tint); border-radius: 0 0 4px 0; }
 /* All five blocks sit in the same place, so the box keeps one height whichever is showing. */
 .app-js .app-panel { grid-area: 1 / 1; align-content: start; padding: clamp(24px, 3.4vw, 44px); border-bottom: 0; }
 .app-js .app-panel[hidden] { display: flex; visibility: hidden; }
@@ -49,7 +57,6 @@
 /* The script measures this distance so the picker is on screen too. */
 .app-js .app-id h3 { scroll-margin-top: var(--app-offset, 240px); }
 .app-js .app-id .app-icon { width: 144px; height: 90px; margin-bottom: 12px; }
-.app-js .tag { background: var(--white); }
 
 /* A short fade when the visitor picks another industry. */
 .app-swap { animation: app-fade .2s ease-out; }
@@ -64,6 +71,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .app-swap { animation: none; }
+}
+
+/* Windows High Contrast removes background colours, which is the only thing that marks the
+   chosen industry. Give that button the system's own "selected" colours instead. Because the
+   button now keeps its own colours, its focus ring needs a system colour as well. */
+@media (forced-colors: active) {
+  .app-tab[aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .app-tab[aria-selected="true"]:focus-visible { outline-color: CanvasText; }
+  .app-icon, .app-icon .g { stroke: CanvasText; }
 }
 
 /* ---- Further areas: a quiet list ---- */

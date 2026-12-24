@@ -27,13 +27,13 @@
   gap: 24px var(--about-gap);
   align-items: start;
   padding-block: 32px;
-  border-bottom: 1px solid #cfd5da;
+  border-bottom: 1px solid var(--line-strong);
 }
 .about-portrait {
   grid-area: photo;
   width: 144px; height: 180px;
   object-fit: cover; object-position: 50% 20%;
-  border: 1px solid #cfd5da; border-radius: 4px;
+  border: 1px solid var(--line-strong); border-radius: 4px;
   background: var(--white);
 }
 .about-id { grid-area: id; display: grid; gap: 8px; align-content: start; }
@@ -76,7 +76,6 @@
 @media (max-width: 520px) { .about-path { grid-template-columns: 1fr; gap: 28px; } }
 
 /* Working with us */
-.about-work { display: grid; gap: 28px; justify-items: start; }
 
 /* Company details */
 .about-details > div { grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 4px 24px; align-items: baseline; }
@@ -84,3 +83,6 @@
 .about-details a { display: inline-block; padding-block: 10px; margin-block: -10px; color: var(--slate); }
 .about-nowrap { white-space: nowrap; }
 @media (max-width: 560px) { .about-details > div { grid-template-columns: 1fr; } }
+
+/* Company details follows another white section: one section gap between them, not two */
+#company-details { padding-top: 0; }

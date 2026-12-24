@@ -15,6 +15,8 @@ Two optional lines may sit above the ---:
 
 To build one page only:   python _build/build.py technology
 """
+import html
+import json
 import os
 import re
 import sys
@@ -26,6 +28,10 @@ SITE = 'https://www.naturofiber.com/'
 # Set to False only when the founders approve the site for the real domain.
 PREVIEW = True
 
+# GitHub Pages shows 404.html at whatever address was asked for, so that one page
+# needs full paths. The preview lives in a sub-folder; the real domain does not.
+BASE_PATH = '/naturofiber-v2/' if PREVIEW else '/'
+
 NAV = [
     ('technology.html', 'Technology'),
     ('products.html', 'Products'),
@@ -34,20 +40,33 @@ NAV = [
     ('about.html', 'About'),
 ]
 
-ORG = ('{"@context":"https://schema.org","@type":"Organization","name":"NaturoFiber Private Limited",'
-       '"url":"' + SITE + '","logo":"' + SITE + 'assets/logo/naturofiber-logo.svg",'
-       '"email":"naturofiberbits@gmail.com",'
-       '"description":"Natural-fibre and hybrid fibre-reinforced polymer composites for structural applications.",'
-       '"address":{"@type":"PostalAddress","streetAddress":"W-23, BITS Pilani Campus, Vidya Vihar, Pilani, Chirawa",'
-       '"addressLocality":"Jhunjhunu","postalCode":"333031","addressRegion":"Rajasthan","addressCountry":"IN"}}')
+ORG = json.dumps({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    'name': 'NaturoFiber Private Limited',
+    'url': SITE,
+    'logo': SITE + 'assets/logo/naturofiber-logo.svg',
+    'email': 'naturofiberbits@gmail.com',
+    'description': 'Natural-fibre and hybrid fibre-reinforced polymer composites for structural applications.',
+    'address': {
+        '@type': 'PostalAddress',
+        'streetAddress': 'W-23, BITS Pilani Campus, Vidya Vihar',
+        'addressLocality': 'Pilani',
+        'postalCode': '333031',
+        'addressRegion': 'Rajasthan',
+        'addressCountry': 'IN',
+    },
+}, separators=(',', ':'))
 
 
 def layout(name, title, description, body, css='', js=''):
     url = SITE if name == 'index.html' else SITE + name
+    title = html.escape(title, quote=True)
+    description = html.escape(description, quote=True)
     nav = ''.join(
         '<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if href == name else '', label)
         for href, label in NAV)
-    robots = '<meta name="robots" content="noindex, nofollow">\n' if PREVIEW else ''
+    robots = '<meta name="robots" content="noindex, nofollow">\n' if (PREVIEW or name == '404.html') else ''
     page_css = '<link rel="stylesheet" href="css/%s.css">\n' % css if css else ''
     page_js = '<script src="js/%s.js"></script>\n' % js if js else ''
     return f'''<!DOCTYPE html>
@@ -101,14 +120,14 @@ def layout(name, title, description, body, css='', js=''):
       </nav>
       <div>
         <h2>Write to us</h2>
-        <ul><li><a href="mailto:naturofiberbits@gmail.com">naturofiberbits@gmail.com</a></li></ul>
+        <ul><li><a href="mailto:naturofiberbits@gmail.com">naturofiberbits<wbr>@gmail.com</a></li></ul>
         <p class="muted">Incubated at PIEDS, BITS Pilani.</p>
       </div>
     </div>
     <p class="legal"><span>&copy; <span id="year">2026</span> NaturoFiber Private Limited</span><span>Pilani, Rajasthan, India</span></p>
   </div>
 </footer>
-<script src="js/main.js"></script>
+<script src="js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
 {page_js}</body>
 </html>
 '''
@@ -128,10 +147,13 @@ def main():
         meta = dict(line.split(': ', 1) for line in head.strip().splitlines())
         body = re.sub(r'\{\{([a-z0-9-]+)\}\}', partial, body)
         with open(os.path.join(ROOT, name), 'w', encoding='utf-8', newline='\n') as f:
-            f.write(layout(name, meta['title'], meta['description'], body.strip(), meta.get('css', ''), meta.get('js', '')))
+            page = layout(name, meta['title'], meta['description'], body.strip(), meta.get('css', ''), meta.get('js', ''))
+            if name == '404.html':
+                page = re.sub(r'(href|src)="(?!https?:|mailto:|data:|#|/)', r'\1="' + BASE_PATH, page)
+            f.write(page)
         print('built', name)
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8', newline='\n') as f:
-        f.write('User-agent: *\nDisallow: /\n' if PREVIEW else 'User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n' % SITE)
+        f.write('User-agent: *\nDisallow: /\n' if PREVIEW else 'User-agent: *\nAllow: /\nDisallow: /_build/\nSitemap: %ssitemap.xml\n' % SITE)
     if not PREVIEW:
         urls = ''.join('<url><loc>%s</loc></url>' % (SITE if p == 'index.html' else SITE + p) for p in pages if p != '404.html')
         with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n') as f:

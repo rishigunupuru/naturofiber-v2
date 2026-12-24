@@ -20,7 +20,7 @@
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/contact.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NaturoFiber Private Limited","url":"https://www.naturofiber.com/","logo":"https://www.naturofiber.com/assets/logo/naturofiber-logo.svg","email":"naturofiberbits@gmail.com","description":"Natural-fibre and hybrid fibre-reinforced polymer composites for structural applications.","address":{"@type":"PostalAddress","streetAddress":"W-23, BITS Pilani Campus, Vidya Vihar, Pilani, Chirawa","addressLocality":"Jhunjhunu","postalCode":"333031","addressRegion":"Rajasthan","addressCountry":"IN"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"NaturoFiber Private Limited","url":"https://www.naturofiber.com/","logo":"https://www.naturofiber.com/assets/logo/naturofiber-logo.svg","email":"naturofiberbits@gmail.com","description":"Natural-fibre and hybrid fibre-reinforced polymer composites for structural applications.","address":{"@type":"PostalAddress","streetAddress":"W-23, BITS Pilani Campus, Vidya Vihar","addressLocality":"Pilani","postalCode":"333031","addressRegion":"Rajasthan","addressCountry":"IN"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -85,7 +85,7 @@
           <textarea id="enquiry-message" name="message" rows="7" maxlength="5000" required></textarea>
           <p class="contact-error" id="enquiry-message-error" hidden></p>
         </div>
-        <input class="contact-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+        <input class="contact-hp" type="checkbox" name="botcheck" tabindex="-1" hidden>
         <div class="contact-send">
           <button class="btn" type="submit" id="enquiry-send">Open in email app</button>
           <p class="muted small" id="enquiry-how">This opens your email app with these details filled in. You send the message from there.</p>
@@ -150,14 +150,14 @@
       </nav>
       <div>
         <h2>Write to us</h2>
-        <ul><li><a href="mailto:naturofiberbits@gmail.com">naturofiberbits@gmail.com</a></li></ul>
+        <ul><li><a href="mailto:naturofiberbits@gmail.com">naturofiberbits<wbr>@gmail.com</a></li></ul>
         <p class="muted">Incubated at PIEDS, BITS Pilani.</p>
       </div>
     </div>
     <p class="legal"><span>&copy; <span id="year">2026</span> NaturoFiber Private Limited</span><span>Pilani, Rajasthan, India</span></p>
   </div>
 </footer>
-<script src="js/main.js"></script>
+<script src="js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
 <script src="js/contact.js"></script>
 </body>
 </html>
