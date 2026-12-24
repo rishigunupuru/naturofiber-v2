@@ -55,6 +55,7 @@ def layout(name, title, description, body, css='', js=''):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className = 'js';</script>
 <title>{title}</title>
 <meta name="description" content="{description}">
 {robots}<link rel="canonical" href="{url}">
@@ -92,7 +93,7 @@ def layout(name, title, description, body, css='', js=''):
     <div class="footer-grid">
       <div>
         <img src="assets/logo/naturofiber-logo.svg" alt="NaturoFiber" width="240" height="40" loading="lazy">
-        <address>NaturoFiber Private Limited<br>W-23, BITS Pilani Campus, Vidya Vihar, Pilani, Chirawa, Jhunjhunu &ndash; 333031, Rajasthan, India</address>
+        <address>NaturoFiber Private Limited<br>W-23, BITS Pilani Campus, Vidya Vihar, Pilani, Chirawa, <span class="nowrap">Jhunjhunu &ndash; 333031</span>, Rajasthan, India</address>
       </div>
       <nav aria-label="Footer">
         <h2>Pages</h2>

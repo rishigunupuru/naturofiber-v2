@@ -1,0 +1,76 @@
+/* Applications page only. Every class here starts with "app-".
+   The shared design system is in site.css. */
+
+/* Line drawings, in the same style as the product drawings on the home page */
+.app-icon { width: 96px; height: 60px; fill: none; stroke: var(--slate); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.app-icon * { vector-effect: non-scaling-stroke; }
+.app-icon .g { stroke: var(--kenaf); }
+
+/* ---- Without the script: five blocks, one under another ---- */
+.app-panels { --app-rule: var(--line); border-top: 2px solid var(--slate); }
+.app-panel { display: flex; flex-wrap: wrap; gap: 24px clamp(32px, 5vw, 64px); padding-block: 32px; border-bottom: 1px solid var(--line); }
+.app-id { flex: 1 1 220px; display: grid; gap: 12px; align-content: start; justify-items: start; }
+.app-id .app-icon { margin-bottom: 8px; }
+/* Each heading is a link target (applications.html#automotive). The margin keeps the drawing
+   above it clear of the fixed header when the browser scrolls to it. */
+.app-id h3 { font-size: clamp(1.375rem, 2.1vw, 1.625rem); line-height: 1.15; letter-spacing: -0.015em; scroll-margin-top: 200px; }
+.app-parts { flex: 2.2 1 300px; align-self: start; }
+.app-parts li { padding-block: 13px; font-size: 1.125rem; font-weight: 500; line-height: 1.35; }
+.app-parts li + li { border-top: 1px solid var(--app-rule); }
+.app-parts li:first-child { padding-top: 0; }
+.app-parts li:last-child { padding-bottom: 0; }
+
+/* ---- With the script: industry buttons on the left, one block on the right ---- */
+.app-js { display: grid; grid-template-columns: minmax(0, clamp(15rem, 30%, 21rem)) minmax(0, 1fr); border-top: 2px solid var(--slate); }
+
+.app-picker { display: grid; grid-auto-rows: 1fr; }
+.app-tab {
+  position: relative;
+  display: flex; align-items: center;
+  min-height: 64px; margin: 0; padding: 12px 20px 12px 28px;
+  border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  background: var(--white); color: var(--slate-soft);
+  font: inherit; font-size: 1.1875rem; font-weight: 600; font-stretch: 108%; line-height: 1.25; text-align: left;
+  cursor: pointer;
+  transition: background-color .15s, color .15s;
+}
+.app-tab:hover { background: var(--mist); color: var(--slate); }
+.app-tab[aria-selected="true"] { background: var(--kenaf-tint); color: var(--slate); }
+/* The gold bar that marks the chosen industry */
+.app-tab[aria-selected="true"]::before { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: 6px; background: var(--kenaf); }
+.app-tab:focus-visible { z-index: 1; }
+
+.app-js .app-panels { --app-rule: #e0d3b6; display: grid; border-top: 0; background: var(--kenaf-tint); border-radius: 0 0 4px 0; }
+/* All five blocks sit in the same place, so the box keeps one height whichever is showing. */
+.app-js .app-panel { grid-area: 1 / 1; align-content: start; padding: clamp(24px, 3.4vw, 44px); border-bottom: 0; }
+.app-js .app-panel[hidden] { display: flex; visibility: hidden; }
+.app-js .app-panel:focus-visible { outline-offset: -3px; }
+.app-js .app-id { gap: 14px; }
+/* The script measures this distance so the picker is on screen too. */
+.app-js .app-id h3 { scroll-margin-top: var(--app-offset, 240px); }
+.app-js .app-id .app-icon { width: 144px; height: 90px; margin-bottom: 12px; }
+.app-js .tag { background: var(--white); }
+
+/* A short fade when the visitor picks another industry. */
+.app-swap { animation: app-fade .2s ease-out; }
+@keyframes app-fade { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 700px) {
+  .app-js { grid-template-columns: 1fr; }
+  .app-tab { min-height: 52px; padding: 10px 16px 10px clamp(24px, 3.4vw, 44px); font-size: 1.0625rem; }
+  .app-js .app-panels { border-radius: 0 0 4px 4px; }
+  .app-js .app-id .app-icon { width: 96px; height: 60px; margin-bottom: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-swap { animation: none; }
+}
+
+/* ---- Further areas: a quiet list ---- */
+.app-further > div { align-items: baseline; }
+.app-further dt { font-size: 1.0625rem; }
+
+/* ---- Closing note ---- */
+.app-note { margin-top: 0; }
+.app-note p { text-wrap: balance; }
+.app-next { margin-top: 32px; }

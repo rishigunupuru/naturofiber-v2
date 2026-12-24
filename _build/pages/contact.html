@@ -1,0 +1,105 @@
+title: Contact | NaturoFiber
+description: Send an enquiry to NaturoFiber Private Limited, write to the company or its founders by email, or find the office in Pilani, Rajasthan.
+css: contact
+js: contact
+---
+<section class="page-title">
+  <div class="wrap">
+    <h1>Contact us</h1>
+    <p class="lede">Tell us about the component or application you have in mind.</p>
+  </div>
+</section>
+
+<section class="section contact-first">
+  <div class="wrap contact-grid">
+    <div>
+      <h2 class="contact-h" id="enquiry-h">Send an enquiry</h2>
+      <form class="contact-form" id="enquiry" action="mailto:naturofiberbits@gmail.com" method="post" enctype="text/plain" aria-labelledby="enquiry-h">
+        <div class="contact-row">
+          <div class="contact-field">
+            <label for="enquiry-name">Name</label>
+            <input id="enquiry-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            <p class="contact-error" id="enquiry-name-error" hidden></p>
+          </div>
+          <div class="contact-field">
+            <label for="enquiry-organisation">Organisation <span class="contact-opt">(optional)</span></label>
+            <input id="enquiry-organisation" name="organisation" type="text" autocomplete="organization" maxlength="150">
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-field">
+            <label for="enquiry-email">Email</label>
+            <input id="enquiry-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" required>
+            <p class="contact-error" id="enquiry-email-error" hidden></p>
+          </div>
+          <div class="contact-field">
+            <label for="enquiry-role">I am <span class="contact-opt">(optional)</span></label>
+            <select id="enquiry-role" name="role">
+              <option value="">Choose one</option>
+              <option>Industry partner or manufacturer</option>
+              <option>Investor</option>
+              <option>Grant or funding body</option>
+              <option>Researcher or student</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="contact-field">
+          <label for="enquiry-product">Product or topic <span class="contact-opt">(optional)</span></label>
+          <input id="enquiry-product" name="product" type="text" autocomplete="off" maxlength="120">
+        </div>
+        <div class="contact-field">
+          <label for="enquiry-message">Message</label>
+          <textarea id="enquiry-message" name="message" rows="7" maxlength="5000" required></textarea>
+          <p class="contact-error" id="enquiry-message-error" hidden></p>
+        </div>
+        <input class="contact-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+        <div class="contact-send">
+          <button class="btn" type="submit" id="enquiry-send">Open in email app</button>
+          <p class="muted small" id="enquiry-how">This opens your email app with these details filled in. You send the message from there.</p>
+        </div>
+        <p class="contact-status" id="enquiry-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <div>
+      <h2 class="contact-h" id="details-h">Contact details</h2>
+      <dl class="contact-details">
+        <div>
+          <dt>Company email</dt>
+          <dd><a href="mailto:naturofiberbits@gmail.com">naturofiberbits@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>Prof. Shamsher Bahadur Singh</dt>
+          <dd class="contact-role">Co-Founder &amp; Director</dd>
+          <dd><a href="mailto:sbsinghbits@gmail.com">sbsinghbits@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>Prof. G. Muthukumar</dt>
+          <dd class="contact-role">Co-Founder &amp; Director</dd>
+          <dd><a href="mailto:muthug@pilani.bits-pilani.ac.in">muthug@pilani.bits-pilani.ac.in</a></dd>
+        </div>
+        <div>
+          <dt>Address</dt>
+          <dd><address>NaturoFiber Private Limited<br>W-23, BITS Pilani Campus, Vidya Vihar,<br>Pilani, Chirawa, Jhunjhunu&nbsp;&ndash;&nbsp;333031,<br>Rajasthan, India</address></dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section section-mist" aria-labelledby="where-h">
+  <div class="wrap split split-top">
+    <div class="split-text">
+      <h2 id="where-h">Where we are</h2>
+      <p class="lede">NaturoFiber is on the BITS Pilani campus in Pilani, Rajasthan.</p>
+      <p><a class="contact-maplink" href="https://www.openstreetmap.org/?mlat=28.3639&amp;mlon=75.5870#map=15/28.3639/75.5870" target="_blank" rel="noopener">Open the map in a new tab</a></p>
+    </div>
+    <div class="contact-map" id="contact-map" hidden>
+      <div class="contact-map-ask">
+        <p>The map comes from OpenStreetMap. It loads only when you press the button.</p>
+        <button class="btn" type="button" id="contact-map-btn">Show map</button>
+      </div>
+    </div>
+  </div>
+</section>

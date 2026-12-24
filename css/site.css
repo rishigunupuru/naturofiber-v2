@@ -59,6 +59,7 @@ h3 { font-size: 1.25rem; font-weight: 650; line-height: 1.25; letter-spacing: -0
 
 .lede { font-size: clamp(1.125rem, 1.5vw, 1.3125rem); line-height: 1.5; color: var(--slate-soft); max-width: 38em; }
 .muted { color: var(--slate-soft); }
+.nowrap { white-space: nowrap; }
 .small { font-size: 0.9375rem; }
 
 .wrap { width: 100%; max-width: calc(var(--wrap) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
@@ -102,6 +103,15 @@ h3 { font-size: 1.25rem; font-weight: 650; line-height: 1.25; letter-spacing: -0
   .nav .btn { margin-top: 16px; min-height: 50px; }
   .brand img { height: 32px; }
   .site-header .wrap { min-height: 64px; }
+}
+
+/* Without JavaScript the phone menu cannot open, so show the links in the header instead */
+@media (max-width: 900px) {
+  html:not(.js) .menu-btn { display: none; }
+  html:not(.js) .site-header .wrap { flex-wrap: wrap; padding-block: 10px; row-gap: 4px; }
+  html:not(.js) .nav { display: flex; position: static; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 18px; width: 100%; padding: 0; border: 0; box-shadow: none; }
+  html:not(.js) .nav a { padding: 10px 0; border-bottom: 0; font-size: 1rem; }
+  html:not(.js) .nav .btn { margin-top: 0; min-height: 44px; padding: 0 16px; }
 }
 
 /* The braid stripe from the logo, used as a divider */
@@ -190,7 +200,8 @@ a.product:hover h3 { text-decoration: underline; text-decoration-color: var(--ke
 .footer-grid img { height: 40px; width: auto; margin-bottom: 18px; }
 .footer-grid h2 { font-size: 0.9375rem; font-weight: 650; font-stretch: 100%; letter-spacing: 0; margin-bottom: 12px; }
 .footer-grid li { margin-bottom: 8px; }
-.footer-grid a { text-decoration: none; }
+.footer-grid a { text-decoration: none; overflow-wrap: anywhere; }
+.footer-grid > * { min-width: 0; }
 .footer-grid a:hover { text-decoration: underline; text-decoration-color: var(--kenaf); }
 .footer-grid address { font-style: normal; color: var(--slate-soft); max-width: 24em; }
 .legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--slate-soft); display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
@@ -229,7 +240,7 @@ a.product:hover h3 { text-decoration: underline; text-decoration-color: var(--ke
 .steps::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; border-radius: 5px; background: var(--braid); }
 .steps > li { counter-increment: step; display: grid; gap: 6px; align-content: start; }
 .steps > li::before { content: counter(step); font-size: 1.75rem; font-weight: 700; font-stretch: 112%; line-height: 1; color: var(--kenaf-deep); }
-.steps h3 { font-size: 1.0625rem; }
+.steps h3 { font-size: 1.0625rem; overflow-wrap: break-word; }
 .steps p, .steps ul { color: var(--slate-soft); font-size: 0.9875rem; }
 .steps ul li { margin-top: 4px; }
 

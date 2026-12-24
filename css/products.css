@@ -1,0 +1,89 @@
+/* Products page only. Every class here starts with "prod-". */
+
+/* In-page index: six jump links under the page title */
+.prod-index { margin-top: clamp(8px, 2vw, 20px); }
+.prod-index ul { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; column-gap: 20px; border-top: 2px solid var(--slate); border-bottom: 1px solid var(--line); }
+.prod-index a { display: flex; align-items: center; min-height: 58px; font-weight: 600; text-decoration: none; }
+.prod-index a:hover { text-decoration: underline; text-decoration-color: var(--kenaf); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+@media (max-width: 900px) {
+  .prod-index ul { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; column-gap: 0; border-bottom: 0; }
+  .prod-index li { border-bottom: 1px solid var(--line); }
+  .prod-index a { padding-right: 12px; min-height: 54px; line-height: 1.25; }
+}
+@media (max-width: 560px) {
+  .prod-index ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* The catalogue: one generous row for each product group, divided by hairlines.
+   Wide screens: name and text on the left, picture on the right.
+   Narrow screens: name, picture, text, button. */
+.prod-list { padding-block: 0 clamp(8px, 3vw, 40px); }
+.prod-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "head media" "body media";
+  column-gap: clamp(28px, 5vw, 72px);
+  row-gap: 20px;
+  padding-block: clamp(44px, 6.5vw, 80px);
+  scroll-margin-top: 72px;   /* a jump link must not leave the heading under the sticky header */
+}
+.prod-item:first-child { padding-top: clamp(16px, 2.5vw, 32px); }   /* the index rule above already separates it */
+.prod-item + .prod-item { border-top: 1px solid var(--line); }
+.prod-head { grid-area: head; display: grid; gap: 14px; align-content: start; }
+.prod-body { grid-area: body; display: grid; gap: 14px; align-content: start; justify-items: start; }
+.prod-body p { max-width: 30em; }
+.prod-what { font-size: clamp(1.0625rem, 1.5vw, 1.1875rem); line-height: 1.5; max-width: 26em; }
+.prod-body .btn { margin-top: 10px; padding-block: 10px; line-height: 1.25; }
+.prod-media { grid-area: media; align-self: start; }
+
+/* Each picture is shown no larger than its real resolution allows */
+.prod-media-rebars { max-width: 500px; }
+.prod-media-rebars img { aspect-ratio: 500 / 364; }
+.prod-media-sections { max-width: 340px; }
+.prod-media-sections img { aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 73%; }   /* trims empty backdrop above and below */
+.prod-plate { background: var(--mist); border-radius: 4px; overflow: hidden; }
+.prod-plate img { background: none; border-radius: 0; mix-blend-mode: multiply; }   /* the white studio backdrop takes the plate colour */
+.prod-media-grids { max-width: 380px; }
+.prod-media-grids img { aspect-ratio: 800 / 752; }
+
+/* Plates has two pictures: each one sits beside the sentence it belongs to */
+.prod-item-plates { grid-template-rows: auto 1fr auto; grid-template-areas: "head media" "body media" "body2 media2"; }
+.prod-media2 { grid-area: media2; align-self: start; max-width: 380px; margin-top: 20px; }
+.prod-body2 { grid-area: body2; margin-top: 20px; }
+
+/* Line drawings for the groups that have no photo yet (same style as the home page icons) */
+.prod-drawing { max-width: 360px; }
+.prod-drawing svg { width: 100%; height: auto; fill: none; stroke: var(--slate); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.prod-drawing path { vector-effect: non-scaling-stroke; }
+.prod-drawing .g { stroke: var(--kenaf); }
+
+@media (max-width: 720px) {
+  .prod-item { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "head" "media" "body"; row-gap: 22px; }
+  .prod-item-plates { grid-template-areas: "head" "media" "body" "media2" "body2"; }
+  .prod-media2, .prod-body2 { margin-top: 0; }
+  .prod-media-sections { max-width: 300px; }
+  .prod-media-grids { max-width: 280px; }
+  .prod-drawing { max-width: 260px; }
+}
+
+/* Custom development: text and button on the left, planned supply on the right.
+   Narrow screens: text, planned supply, then the button. */
+.prod-custom { scroll-margin-top: 72px; }
+.prod-custom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "text supply" "cta supply";
+  column-gap: clamp(28px, 5vw, 72px);
+  row-gap: 24px;
+  align-items: start;
+}
+.prod-custom-text { grid-area: text; }
+.prod-custom-cta { grid-area: cta; }
+.prod-supply { grid-area: supply; }
+.prod-supply h3 { padding-bottom: 14px; border-bottom: 2px solid var(--slate); }
+.prod-supply li { padding-block: 16px; border-bottom: 1px solid #cfd5da; font-size: 1.125rem; font-weight: 600; font-stretch: 108%; line-height: 1.3; }   /* hairline a touch darker than --line so it shows on the mist background */
+@media (max-width: 720px) {
+  .prod-custom-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "text" "supply" "cta"; row-gap: 28px; }
+}

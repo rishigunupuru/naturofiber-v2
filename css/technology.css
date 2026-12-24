@@ -1,0 +1,143 @@
+/* Technology page only. Every class here starts with "tech-". */
+
+/* ---- The two routes: text on the left, picture or drawing on the right ---- */
+.tech-routes { display: grid; gap: clamp(44px, 6vw, 80px); }
+.tech-route { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 28px clamp(28px, 5vw, 72px); align-items: start; padding-top: clamp(22px, 3vw, 32px); border-top: 6px solid var(--kenaf); }
+.tech-route-hybrid { border-top-color: var(--slate); }
+.tech-route-text { display: grid; gap: 14px; align-content: start; max-width: 31em; }
+.tech-route-text h3 { font-size: clamp(1.375rem, 2.1vw, 1.625rem); line-height: 1.18; letter-spacing: -0.012em; }
+@media (max-width: 820px) { .tech-route { grid-template-columns: 1fr; } }
+
+/* The strips photo has a transparent background, so it needs no backing colour */
+.tech-strips img { background: none; border-radius: 0; }
+.tech-strips figcaption { max-width: 36em; }
+
+/* Cross-section drawing of the hybrid laminate */
+.tech-plies { display: grid; gap: 0; max-width: 34rem; }
+.tech-stack { display: grid; }
+.tech-stack-open { gap: 20px; }
+.tech-stack-open > li,
+.tech-stack-closed { display: grid; grid-template-columns: minmax(0, 1fr) 7.25rem; gap: 18px; align-items: center; }
+.tech-stack-plies { display: grid; }
+.tech-ply { display: block; width: 100%; }
+.tech-ply-carbon { height: 16px; background: var(--slate); }
+svg.tech-ply-kenaf { height: 36px; max-width: none; }
+.tech-ply-name { font-size: 0.9375rem; font-weight: 600; line-height: 1.3; }
+.tech-plies-arrow { margin: 14px 0 14px calc((100% - 7.25rem - 18px) / 2 - 7px); }
+.tech-plies figcaption { margin-top: 22px; font-size: 0.9375rem; color: var(--slate-soft); }
+@media (max-width: 420px) {
+  .tech-stack-open > li,
+  .tech-stack-closed { grid-template-columns: minmax(0, 1fr) 6.25rem; gap: 14px; }
+  .tech-plies-arrow { margin-left: calc((100% - 6.25rem - 14px) / 2 - 7px); }
+}
+
+/* ---- Heading on the left, list on the right ---- */
+.tech-aside { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px clamp(28px, 5vw, 72px); align-items: start; }
+@media (max-width: 900px) { .tech-aside { grid-template-columns: 1fr; } }
+
+/* Key technical features: six names, nothing else.
+   The hairline is --grey at 40% on --mist, because --line is too faint on the mist background. */
+.tech-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 48px); }
+.tech-names > li { padding-block: 20px; border-top: 1px solid #cdd1d4; font-size: 1.25rem; font-weight: 600; font-stretch: 108%; line-height: 1.25; letter-spacing: -0.005em; }
+.tech-names > li:nth-child(-n+2) { border-top: 2px solid var(--slate); }
+.tech-names > li:nth-last-child(-n+2) { padding-bottom: 0; }
+@media (max-width: 560px) {
+  .tech-names { grid-template-columns: 1fr; }
+  .tech-names > li { padding-block: 16px; font-size: 1.1875rem; }
+  .tech-names > li:nth-child(2) { border-top: 1px solid #cdd1d4; }
+  .tech-names > li:nth-last-child(2) { padding-bottom: 16px; }
+}
+
+/* What sets the approach apart: six plain statements */
+.tech-points { border-top: 2px solid var(--slate); }
+.tech-points > li { padding-block: 20px; padding-inline-end: max(0px, calc(100% - 34em)); border-bottom: 1px solid var(--line); font-size: 1.125rem; line-height: 1.45; text-wrap: balance; }
+
+.tech-nb { white-space: nowrap; }
+
+/* ---- Comparison table ---- */
+.tech-table-box { background: var(--white); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.tech-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 1rem; line-height: 1.45; }
+.tech-table th,
+.tech-table td { padding: 16px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); font-weight: 400; }
+.tech-table thead th { padding-block: 18px 16px; vertical-align: bottom; border-top: 4px solid transparent; border-bottom: 2px solid var(--slate); font-size: 1.0625rem; font-weight: 650; font-stretch: 108%; line-height: 1.25; }
+.tech-table thead th:first-child { width: 19%; color: var(--slate-soft); font-weight: 600; }
+.tech-table tbody th { font-weight: 650; }
+.tech-table td { color: var(--slate-soft); }
+.tech-table [data-col="nf"] { background: var(--kenaf-tint); color: var(--slate); }
+.tech-table thead [data-col="nf"] { border-top-color: var(--kenaf); }
+.tech-table tbody tr:last-child > * { border-bottom: 0; }
+.tech-note { margin-top: 16px; }
+
+/* Tablets: all three columns still fit, with slightly smaller type and padding */
+@media (min-width: 760px) and (max-width: 999px) {
+  .tech-table { font-size: 0.9375rem; }
+  .tech-table th,
+  .tech-table td { padding: 14px 16px; }
+  .tech-table thead th { font-size: 1rem; }
+  .tech-table thead th:first-child { width: 21%; }
+}
+
+/* The switcher is made by the script and only shows on narrow screens */
+.tech-switch-bar { display: none; }
+.tech-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: var(--white); }
+.tech-switch button { position: relative; flex: 1 1 0; min-width: 0; min-height: 48px; margin: 0; padding: 6px 4px; border: 0; border-radius: 4px; background: var(--white); color: var(--slate-soft); font: inherit; font-size: 0.9375rem; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color .16s ease, color .16s ease; }
+@media (hover: hover) { .tech-switch button:hover { background: var(--mist); color: var(--slate); } }
+.tech-switch button[aria-pressed="true"] { background: var(--slate); color: var(--white); }
+.tech-switch button:focus-visible { z-index: 1; border-radius: 4px; }
+
+@media (max-width: 759px) {
+  .tech-table { font-size: 0.9375rem; }
+  .tech-table,
+  .tech-table thead,
+  .tech-table tbody { display: block; }
+  .tech-table th,
+  .tech-table td { padding: 14px 14px; }
+
+  /* With the script: parameter names on the left, the chosen approach on the right.
+     The three answers share one grid cell, so a row keeps its height when the choice changes. */
+  .tech-js .tech-switch-bar { display: block; position: sticky; top: 64px; z-index: 5; padding-block: 8px; background: var(--mist); }
+  .tech-js .tech-table tr { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 14fr); }
+  .tech-js .tech-table tr > * { grid-row: 1; grid-column: 1; }
+  .tech-js .tech-table tr > [data-col] { grid-column: 2; visibility: hidden; }
+  .tech-js .tech-table thead th { align-self: end; }
+  .tech-js .tech-table thead th:first-child { width: auto; }
+  .tech-js[data-show="steel"] .tech-table [data-col="steel"],
+  .tech-js[data-show="frp"] .tech-table [data-col="frp"],
+  .tech-js[data-show="nf"] .tech-table [data-col="nf"] { visibility: visible; }
+
+  /* Without the script: each parameter becomes a block with the three answers listed under it */
+  .tech-compare:not(.tech-js) .tech-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tech-compare:not(.tech-js) .tech-table tr,
+  .tech-compare:not(.tech-js) .tech-table tbody th,
+  .tech-compare:not(.tech-js) .tech-table td { display: block; }
+  .tech-compare:not(.tech-js) .tech-table tbody tr { border-bottom: 1px solid var(--line); }
+  .tech-compare:not(.tech-js) .tech-table tbody tr:last-child { border-bottom: 0; }
+  .tech-compare:not(.tech-js) .tech-table tbody th { padding-block: 20px 12px; border-bottom: 0; font-size: 1.0625rem; font-stretch: 108%; }
+  .tech-compare:not(.tech-js) .tech-table td { display: grid; grid-template-columns: 7.25rem minmax(0, 1fr); gap: 2px 14px; padding-block: 10px; border-bottom: 0; border-top: 1px solid var(--line); }
+  .tech-compare:not(.tech-js) .tech-table td::before { content: attr(data-label); font-weight: 600; color: var(--slate); }
+}
+
+@media (max-width: 759px) and (prefers-reduced-motion: no-preference) {
+  .tech-moved[data-show="steel"] .tech-table [data-col="steel"],
+  .tech-moved[data-show="frp"] .tech-table [data-col="frp"],
+  .tech-moved[data-show="nf"] .tech-table [data-col="nf"] { animation: tech-in .18s ease-out; }
+}
+@keyframes tech-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- Development pathway: seven names on the shared steps line ----
+   The shared .steps grid fits as many columns as it can, which leaves one of seven
+   steps alone on a row at some widths. Here the columns are set by hand: 7, 4, 2 or 1. */
+.tech-path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tech-path > li { gap: 10px; }
+.tech-path h3 { overflow-wrap: break-word; }
+@media (min-width: 820px) { .tech-path { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 1280px) {
+  .tech-path { grid-template-columns: repeat(7, minmax(0, 1fr)); column-gap: 12px; }
+  .tech-path h3 { font-size: 0.9375rem; }
+}
+/* Phones: one step per line, number on the left */
+@media (max-width: 519px) {
+  .tech-path { grid-template-columns: 1fr; row-gap: 0; padding-top: 10px; }
+  .tech-path > li { grid-template-columns: 2.25rem minmax(0, 1fr); gap: 0 8px; align-items: baseline; padding-block: 14px; border-bottom: 1px solid var(--line); }
+  .tech-path > li::before { font-size: 1.5rem; }
+}

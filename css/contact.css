@@ -1,0 +1,91 @@
+/* Contact page only. Every class here starts with "contact-". */
+
+/* The form should be in view without scrolling, so the first section sits closer to the title. */
+.contact-first { padding-top: clamp(16px, 3vw, 40px); }
+
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 64px clamp(40px, 7vw, 104px); align-items: start; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } }
+
+.contact-h { font-size: clamp(1.5rem, 2.4vw, 1.875rem); margin-bottom: 24px; }
+
+/* Enquiry form */
+.contact-form { display: grid; gap: 22px; }
+.contact-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 24px; }
+@media (max-width: 600px) { .contact-row { grid-template-columns: 1fr; } }
+
+.contact-field { display: grid; gap: 8px; align-content: start; }
+.contact-field label { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.contact-opt { font-weight: 400; color: var(--slate-soft); }
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  display: block; width: 100%; min-height: 52px; margin: 0; padding: 12px 14px;
+  font: inherit; font-size: 1.0625rem; line-height: 1.45; color: var(--slate);
+  background-color: var(--white);
+  border: 1px solid #7d8791; border-radius: 4px;
+  -webkit-appearance: none; appearance: none;
+  scroll-margin-top: 132px; /* when the script moves focus here, the label stays clear of the fixed header */
+}
+.contact-field textarea { min-height: 190px; resize: vertical; }
+.contact-field select {
+  padding-right: 44px; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5l6 6 6-6' fill='none' stroke='%232e3a46' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center;
+}
+.contact-field input:hover,
+.contact-field select:hover,
+.contact-field textarea:hover { border-color: var(--slate); }
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus { border-color: var(--slate); box-shadow: inset 0 0 0 1px var(--slate); }
+
+/* A field that still needs attention */
+.contact-field [aria-invalid="true"] { border-color: var(--kenaf-deep); box-shadow: inset 0 0 0 1px var(--kenaf-deep); background-color: var(--kenaf-tint); }
+.contact-error { position: relative; padding-left: 18px; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; color: var(--kenaf-deep); }
+.contact-error::before { content: ""; position: absolute; left: 0; top: 0.2em; width: 4px; height: 1em; background: var(--kenaf-deep); }
+
+.contact-hp { display: none; }
+
+.contact-send { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 24px; align-items: center; margin-top: 6px; }
+.contact-send p { max-width: 30em; }
+@media (max-width: 600px) { .contact-send { grid-template-columns: 1fr; } }
+
+/* Result line under the button. Always in the page so screen readers hear it change. */
+.contact-status-on { padding: 4px 0 4px 18px; border-left: 6px solid var(--kenaf); font-weight: 550; max-width: 34em; }
+
+/* Contact details: a ruled list */
+.contact-details { border-top: 2px solid var(--slate); }
+.contact-details > div { display: grid; gap: 2px; padding-block: 18px 9px; border-bottom: 1px solid var(--line); }
+.contact-details dt { font-size: 1.125rem; font-weight: 650; font-stretch: 108%; line-height: 1.3; }
+.contact-details dd { color: var(--slate-soft); }
+.contact-details .contact-role { font-weight: 600; color: var(--kenaf-deep); }
+.contact-details a { display: inline-block; padding-block: 9px; color: var(--slate); overflow-wrap: anywhere; }
+.contact-details address { font-style: normal; padding-block: 6px 10px; }
+/* One column of the page but room to spare: label on the left, detail on the right, as in the shared ruled list. */
+@media (min-width: 640px) and (max-width: 900px) {
+  .contact-details > div { grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); column-gap: 40px; }
+  .contact-details dt { grid-row: 1 / span 2; padding-top: 10px; }
+  .contact-details dd { grid-column: 2; }
+  .contact-details .contact-role, .contact-details address { padding-top: 8px; }
+}
+
+/* Map. The box keeps one shape before and after the map loads, so nothing moves.
+   Until the button is pressed it shows a plain hairline grid, not a picture of a map. */
+.contact-maplink { display: inline-block; padding-block: 9px; }
+.contact-map { position: relative; display: flex; flex-direction: column; aspect-ratio: 3 / 2; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 4px; }
+.contact-map[hidden] { display: none; }
+.contact-map::before {
+  content: ""; flex: 1 1 0; min-height: 0;
+  background-image: linear-gradient(#e9ecef 1px, transparent 1px), linear-gradient(90deg, #e9ecef 1px, transparent 1px);
+  background-size: 100% 33.34%, 16.667% 100%; background-position: 0 -1px, -1px 0;
+}
+.contact-map-ask { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px; padding: 20px clamp(18px, 2.4vw, 26px); border-top: 1px solid var(--line); }
+.contact-map-ask p { flex: 1 1 15em; max-width: 21em; color: var(--slate-soft); font-size: 0.9875rem; }
+.contact-map-ask .btn { flex: none; }
+.contact-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 820px) { .contact-map { aspect-ratio: 16 / 10; } }
+@media (max-width: 560px) {
+  .contact-map { aspect-ratio: 1 / 1; }
+  .contact-map::before { background-size: 100% 50%, 25% 100%; }
+}
