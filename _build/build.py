@@ -9,9 +9,15 @@ Each page file starts with three lines:
     description: ...
     ---
 followed by the page's own HTML. {{name}} pulls in _build/partials/name.html.
+Two optional lines may sit above the ---:
+    css: technology        (adds css/technology.css to that page)
+    js: technology         (adds js/technology.js to that page)
+
+To build one page only:   python _build/build.py technology
 """
 import os
 import re
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -36,12 +42,14 @@ ORG = ('{"@context":"https://schema.org","@type":"Organization","name":"NaturoFi
        '"addressLocality":"Jhunjhunu","postalCode":"333031","addressRegion":"Rajasthan","addressCountry":"IN"}}')
 
 
-def layout(name, title, description, body):
+def layout(name, title, description, body, css='', js=''):
     url = SITE if name == 'index.html' else SITE + name
     nav = ''.join(
         '<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if href == name else '', label)
         for href, label in NAV)
     robots = '<meta name="robots" content="noindex, nofollow">\n' if PREVIEW else ''
+    page_css = '<link rel="stylesheet" href="css/%s.css">\n' % css if css else ''
+    page_js = '<script src="js/%s.js"></script>\n' % js if js else ''
     return f'''<!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -61,7 +69,7 @@ def layout(name, title, description, body):
 <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-<script type="application/ld+json">{ORG}</script>
+{page_css}<script type="application/ld+json">{ORG}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -100,7 +108,7 @@ def layout(name, title, description, body):
   </div>
 </footer>
 <script src="js/main.js"></script>
-</body>
+{page_js}</body>
 </html>
 '''
 
@@ -112,13 +120,14 @@ def partial(match):
 
 def main():
     pages = sorted(p for p in os.listdir(os.path.join(HERE, 'pages')) if p.endswith('.html'))
-    for name in pages:
+    only = [a if a.endswith('.html') else a + '.html' for a in sys.argv[1:]]
+    for name in (only or pages):
         with open(os.path.join(HERE, 'pages', name), encoding='utf-8') as f:
             head, body = f.read().split('\n---\n', 1)
         meta = dict(line.split(': ', 1) for line in head.strip().splitlines())
         body = re.sub(r'\{\{([a-z0-9-]+)\}\}', partial, body)
         with open(os.path.join(ROOT, name), 'w', encoding='utf-8', newline='\n') as f:
-            f.write(layout(name, meta['title'], meta['description'], body.strip()))
+            f.write(layout(name, meta['title'], meta['description'], body.strip(), meta.get('css', ''), meta.get('js', '')))
         print('built', name)
     with open(os.path.join(ROOT, 'robots.txt'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('User-agent: *\nDisallow: /\n' if PREVIEW else 'User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n' % SITE)
