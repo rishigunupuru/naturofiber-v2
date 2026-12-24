@@ -1,0 +1,513 @@
+<figure class="nf-laminate" data-nfl-mode="hybrid">
+  <style>
+    .nf-laminate {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 640px;
+      min-width: 0;
+      box-sizing: border-box;
+      background: transparent;
+      color: #2E3A46;
+      font-family: "Archivo", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .nf-laminate *,
+    .nf-laminate *::before,
+    .nf-laminate *::after { box-sizing: border-box; }
+
+    .nf-laminate .nfl-switch {
+      display: inline-flex;
+      gap: 3px;
+      padding: 3px;
+      margin: 0;
+      border: 1px solid #DADFE3;
+      border-radius: 6px;
+      background: #FFFFFF;
+      visibility: hidden; /* shown once the script is running */
+    }
+    .nf-laminate[data-nfl-ready] .nfl-switch { visibility: visible; }
+    .nf-laminate .nfl-switch button {
+      position: relative;
+      appearance: none;
+      -webkit-appearance: none;
+      margin: 0;
+      min-height: 44px;
+      padding: 0 20px;
+      border: 0;
+      border-radius: 4px;
+      background: #FFFFFF;
+      color: #5B6672;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0;
+      text-transform: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color .16s ease, color .16s ease;
+    }
+    .nf-laminate .nfl-switch button:hover { color: #2E3A46; background: #F1F3F4; }
+    .nf-laminate .nfl-switch button[aria-pressed="true"] {
+      background: #2E3A46;
+      color: #FFFFFF;
+    }
+    .nf-laminate .nfl-switch button:focus-visible {
+      outline: 3px solid #B8975A;
+      outline-offset: 3px;
+      border-radius: 4px;
+      z-index: 1;
+    }
+    @media (max-width: 600px) {
+      .nf-laminate .nfl-switch { display: flex; }
+      .nf-laminate .nfl-switch button { flex: 1 1 0; padding: 0 8px; }
+    }
+
+    .nf-laminate .nfl-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 100 / 60;
+      margin: 18px 0 8px;
+    }
+    .nf-laminate .nfl-stage svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .nf-laminate .nfl-label {
+      fill: #2E3A46;
+      font-family: "Archivo", system-ui, sans-serif;
+      font-weight: 600;
+    }
+    .nf-laminate .nfl-sublabel {
+      fill: #5B6672;
+      font-family: "Archivo", system-ui, sans-serif;
+      font-weight: 400;
+    }
+    .nf-laminate .nfl-leader {
+      fill: none;
+      stroke: #979DA3;
+      stroke-width: 1;
+    }
+
+    .nf-laminate noscript .nfl-note { margin-bottom: 2px; color: #2E3A46; }
+    .nf-laminate .nfl-note {
+      margin: 0 0 14px;
+      color: #5B6672;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .nf-laminate figcaption {
+      display: grid;
+      margin: 0;
+      padding: 2px 0 2px 12px;
+      border-left: 2px solid #B8975A;
+      max-width: 34em;
+      color: #5B6672;
+      font-size: 15px;
+      line-height: 1.45;
+    }
+    .nf-laminate figcaption > * { grid-area: 1 / 1; margin: 0; }
+    .nf-laminate .nfl-sizer { visibility: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      .nf-laminate .nfl-switch button { transition: none; }
+    }
+  </style>
+
+  <div class="nfl-switch" role="group" aria-label="Laminate type">
+    <button type="button" data-nfl-set="hybrid" aria-pressed="true">Hybrid</button>
+    <button type="button" data-nfl-set="natural" aria-pressed="false">Natural fibre</button>
+  </div>
+
+  <div class="nfl-stage">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 324" role="img" focusable="false" aria-label="Schematic of a hybrid laminate: three woven kenaf plies between two carbon-fibre outer plies.">
+      <defs id="nfl-defs"></defs>
+      <g id="nfl-scene"><path fill="#4A5662" d="M1 189.8L255.2 301v12L1 201.8z"/><path fill="#2E3A46" d="M255.2 301L411 232.8v12L255.2 313z"/><path fill="#3A4652" d="M156.8 121.6L411 232.8L255.2 301L1 189.8z"/><path fill="#B8975A" d="M1 159.9L255.2 271.1v12L1 171.9z"/><path fill="#9C7E45" d="M255.2 271.1L411 202.9v12L255.2 283.1z"/><path fill="#D2BA8B" d="M156.8 91.7L411 202.9L255.2 271.1L1 159.9z"/><path fill="#B8975A" d="M1 130L255.2 241.2v12L1 142z"/><path fill="#9C7E45" d="M255.2 241.2L411 173v12L255.2 253.2z"/><path fill="#D2BA8B" d="M156.8 61.8L411 173L255.2 241.2L1 130z"/><path fill="#B8975A" d="M1 100.1L255.2 211.3v12L1 112.1z"/><path fill="#9C7E45" d="M255.2 211.3L411 143.1v12L255.2 223.3z"/><path fill="#D2BA8B" d="M156.8 31.9L411 143.1L255.2 211.3L1 100.1z"/><path fill="#4A5662" d="M1 70.2L255.2 181.4v12L1 82.2z"/><path fill="#2E3A46" d="M255.2 181.4L411 113.2v12L255.2 193.4z"/><path fill="#3A4652" d="M156.8 2L411 113.2L255.2 181.4L1 70.2z"/></g>
+    </svg>
+  </div>
+  <noscript><p class="nfl-note">Hybrid laminate: three woven kenaf plies between two carbon-fibre outer plies.</p></noscript>
+  <p class="nfl-note">Schematic, not to scale</p>
+
+  <figcaption>
+    <span class="nfl-sizer" aria-hidden="true">Woven natural-fibre plies between high-performance synthetic-fibre plies, for higher strength and demanding applications.</span>
+    <span class="nfl-sizer" aria-hidden="true">Locally available natural fibre in place of synthetic fibre, for non-structural and semi-structural applications.</span>
+    <p class="nfl-caption" aria-live="polite">Woven natural-fibre plies between high-performance synthetic-fibre plies, for higher strength and demanding applications.</p>
+  </figcaption>
+
+  <script>
+  (function () {
+    'use strict';
+    var NS = 'http://www.w3.org/2000/svg';
+    var COPY = {
+      hybrid: {
+        caption: 'Woven natural-fibre plies between high-performance synthetic-fibre plies, for higher strength and demanding applications.',
+        label: 'Schematic of a hybrid laminate: three woven kenaf plies between two carbon-fibre outer plies.'
+      },
+      natural: {
+        caption: 'Locally available natural fibre in place of synthetic fibre, for non-structural and semi-structural applications.',
+        label: 'Schematic of a natural-fibre laminate: five plies, every one woven kenaf.'
+      }
+    };
+    var N = 5;               /* plies, 0 = top */
+    var CX = 0.8, SY = 0.35; /* projection of the plate plane */
+    var OPEN = 1.6;          /* gap multiplier at the start of the build (1 = resting gap) */
+
+    function el(name, attrs, parent) {
+      var n = document.createElementNS(NS, name);
+      if (attrs) { for (var k in attrs) { n.setAttribute(k, attrs[k]); } }
+      if (parent) { parent.appendChild(n); }
+      return n;
+    }
+    function clamp(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+    function easeOut(p) { return 1 - Math.pow(1 - p, 3); }
+    function easeInOut(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+    function r(v) { return Math.round(v * 100) / 100; }
+
+    function init(fig) {
+      var stage = fig.querySelector('.nfl-stage');
+      var svg = stage.querySelector('svg');
+      var defs = svg.querySelector('defs');
+      var scene = svg.querySelector('g');
+      var caption = fig.querySelector('.nfl-caption');
+      var buttons = fig.querySelectorAll('.nfl-switch button');
+      var reduceMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      function reduced() { return !!(reduceMq && reduceMq.matches); }
+
+      var mode = fig.getAttribute('data-nfl-mode') === 'natural' ? 'natural' : 'hybrid';
+      var st = {
+        gaps: [OPEN, OPEN, OPEN, OPEN], /* multiplier of the resting gap */
+        m: mode === 'hybrid' ? 1 : 0,   /* 0 = natural, 1 = hybrid (ply colour) */
+        labelA: 0
+      };
+      var L = null;      /* layout + element refs */
+      var anim = null;   /* { t0, fn } */
+      var raf = 0;
+
+      function rest() {
+        st.gaps = [1, 1, 1, 1];
+        st.labelA = 1;
+        st.m = mode === 'hybrid' ? 1 : 0;
+      }
+
+      /* ---------- build (runs on first layout, on resize, and when fonts arrive) ---------- */
+      function build() {
+        var w = stage.clientWidth;
+        var h = stage.clientHeight;
+        if (!w || !h) { return; }
+        svg.setAttribute('viewBox', '0 0 ' + r(w) + ' ' + r(h));
+        while (scene.firstChild) { scene.removeChild(scene.firstChild); }
+        while (defs.firstChild) { defs.removeChild(defs.firstChild); }
+
+        var small = w < 440;
+        var fs = small ? 13 : 15;
+        var fsSub = small ? 13 : 14;
+
+        /* measure the label column with the real font */
+        function measure(cls, size, list) {
+          var probe = el('text', { 'class': cls, 'font-size': size, x: 0, y: -100 }, scene);
+          var max = 0;
+          list.forEach(function (s) {
+            probe.textContent = s;
+            var len = 0;
+            try { len = probe.getComputedTextLength(); } catch (e) { len = 0; }
+            if (!len) { len = s.length * size * 0.56; }
+            if (len > max) { max = len; }
+          });
+          scene.removeChild(probe);
+          return max;
+        }
+        var lw = Math.ceil(Math.max(
+          measure('nfl-label', fs, ['Carbon fibre', 'Woven kenaf']),
+          measure('nfl-sublabel', fsSub, ['outer ply', 'inner plies', 'every ply'])
+        )) + 2;
+
+        var t = Math.max(7, Math.round(w * 0.022));
+        var lead = small ? 26 : 36;
+        var padL = 1;
+        var below = 9;  /* room for the contact shadow */
+        var pw = w - padL - lw - lead - 1;
+        var kH = SY / CX; /* plate height per unit of plate width */
+        var gLo = t * 0.9, gHi = t * 1.7;
+        var pwCap = (h - N * t - 4 * gLo - below - 4) / kH;
+        var shift = 0;
+        if (pw > pwCap) { shift = (pw - pwCap) / 2; pw = pwCap; }
+        var ab = pw / CX;
+        var a = ab * 0.62, b = ab * 0.38;
+        var g = Math.max(gLo, Math.min(gHi, (h - pw * kH - N * t - below - 4) / 4));
+        var ox = padL + shift + b * CX;
+        var P = {
+          n: [ox, 0],
+          e: [ox + a * CX, a * SY],
+          s: [ox + (a - b) * CX, (a + b) * SY],
+          w: [ox - b * CX, b * SY]
+        };
+        var centre = (h - below - pw * kH) / 2; /* y of the stack's mid-thickness, measured at the north vertex */
+
+        /* ----- weave patterns, drawn in the plate plane ----- */
+        /* kenaf: plain weave, one cell per crossing */
+        var u = Math.max(4.6, Math.min(7.5, ab / 62));
+        var pk = el('pattern', { id: 'nfl-kenaf', patternUnits: 'userSpaceOnUse', width: r(2 * u), height: r(2 * u) }, defs);
+        el('path', {
+          d: 'M0 0h' + r(u) + 'v' + r(u) + 'h' + r(-u) + 'zM' + r(u) + ' ' + r(u) + 'h' + r(u) + 'v' + r(u) + 'h' + r(-u) + 'z',
+          fill: '#7A5F2E', 'fill-opacity': 0.16
+        }, pk);
+        el('path', {
+          d: 'M' + r(u) + ' 0h' + r(u) + 'v' + r(u) + 'h' + r(-u) + 'zM0 ' + r(u) + 'h' + r(u) + 'v' + r(u) + 'h' + r(-u) + 'z',
+          fill: '#FFFFFF', 'fill-opacity': 0.14
+        }, pk);
+        el('path', {
+          d: 'M0 0H' + r(2 * u) + 'M0 ' + r(u) + 'H' + r(2 * u) + 'M0 0V' + r(2 * u) + 'M' + r(u) + ' 0V' + r(2 * u),
+          fill: 'none', stroke: '#7A5F2E', 'stroke-opacity': 0.3, 'stroke-width': r(Math.max(0.7, u * 0.13))
+        }, pk);
+
+        /* carbon: 2/2 twill, each tow floats over two */
+        var c = u * 0.8;
+        var pc = el('pattern', { id: 'nfl-carbon', patternUnits: 'userSpaceOnUse', width: r(4 * c), height: r(4 * c) }, defs);
+        var dT = '';
+        for (var i = 0; i < 4; i++) {
+          for (var j = 0; j < 4; j++) {
+            if ((((i + j) % 4) + 4) % 4 < 2) {
+              dT += 'M' + r(i * c) + ' ' + r(j * c) + 'h' + r(c) + 'v' + r(c) + 'h' + r(-c) + 'z';
+            }
+          }
+        }
+        el('path', { d: dT, fill: '#979DA3', 'fill-opacity': 0.3 }, pc);
+        var dG = '';
+        for (var q = 0; q < 4; q++) { dG += 'M0 ' + r(q * c) + 'H' + r(4 * c) + 'M' + r(q * c) + ' 0V' + r(4 * c); }
+        el('path', { d: dG, fill: 'none', stroke: '#2E3A46', 'stroke-opacity': 0.55, 'stroke-width': r(Math.max(0.6, c * 0.12)) }, pc);
+
+        /* ----- contact shadow (flat, no blur) ----- */
+        var shadow = el('path', {
+          d: 'M' + r(P.w[0] + 6) + ' ' + r(P.w[1]) + 'L' + r(P.s[0]) + ' ' + r(P.s[1] + 3) + 'L' + r(P.e[0] - 6) + ' ' + r(P.e[1]) + 'L' + r(P.s[0]) + ' ' + r(P.s[1] - 12) + 'Z',
+          fill: '#F1F3F4'
+        }, scene);
+
+        /* ----- plies ----- */
+        function variant(parent, kind) {
+          var k = kind === 'kenaf';
+          var gq = el('g', null, parent);
+          el('path', {
+            d: 'M' + r(P.w[0]) + ' ' + r(P.w[1]) + 'L' + r(P.s[0]) + ' ' + r(P.s[1]) + 'V' + r(P.s[1] + t) + 'L' + r(P.w[0]) + ' ' + r(P.w[1] + t) + 'Z',
+            fill: k ? '#B8975A' : '#4A5662'
+          }, gq);
+          el('path', {
+            d: 'M' + r(P.s[0]) + ' ' + r(P.s[1]) + 'L' + r(P.e[0]) + ' ' + r(P.e[1]) + 'V' + r(P.e[1] + t) + 'L' + r(P.s[0]) + ' ' + r(P.s[1] + t) + 'Z',
+            fill: k ? '#9C7E45' : '#2E3A46'
+          }, gq);
+          var top = el('g', { transform: 'matrix(' + CX + ' ' + SY + ' ' + (-CX) + ' ' + SY + ' ' + r(ox) + ' 0)' }, gq);
+          el('rect', { x: 0, y: 0, width: r(a), height: r(b), fill: k ? '#D2BA8B' : '#3A4652' }, top);
+          el('rect', { x: 0, y: 0, width: r(a), height: r(b), fill: 'url(#' + (k ? 'nfl-kenaf' : 'nfl-carbon') + ')' }, top);
+          /* light upper edge and dark lower edge, so every ply reads as its own layer */
+          el('path', {
+            d: 'M' + r(P.w[0]) + ' ' + r(P.w[1]) + 'L' + r(P.s[0]) + ' ' + r(P.s[1]) + 'L' + r(P.e[0]) + ' ' + r(P.e[1]),
+            fill: 'none', stroke: k ? '#EFE6D3' : '#979DA3', 'stroke-width': 1, 'stroke-linejoin': 'round'
+          }, gq);
+          el('path', {
+            d: 'M' + r(P.w[0]) + ' ' + r(P.w[1] + t) + 'L' + r(P.s[0]) + ' ' + r(P.s[1] + t) + 'L' + r(P.e[0]) + ' ' + r(P.e[1] + t),
+            fill: 'none', stroke: k ? '#7A5F2E' : '#2E3A46', 'stroke-width': 1, 'stroke-linejoin': 'round'
+          }, gq);
+          return gq;
+        }
+        var plies = [];
+        var layer = el('g', null, scene);
+        for (var p = N - 1; p >= 0; p--) {
+          var pg = el('g', null, layer);
+          var ply = { g: pg, carbon: null };
+          variant(pg, 'kenaf');
+          if (p === 0 || p === N - 1) { ply.carbon = variant(pg, 'carbon'); }
+          plies[p] = ply;
+        }
+
+        /* ----- labels: one group per mode, only the current mode's group is ever shown ----- */
+        var ex = P.e[0];
+        var lx = ex + lead;
+        var line2 = Math.round(fs * 1.22);
+        function label(parent, first, second) {
+          var gq = el('g', null, parent);
+          var o = {
+            g: gq,
+            line: el('path', { 'class': 'nfl-leader' }, gq),
+            a: el('text', { 'class': 'nfl-label', 'font-size': fs, x: r(lx), dy: '0.35em' }, gq),
+            b: el('text', { 'class': 'nfl-sublabel', 'font-size': fsSub, x: r(lx), dy: '0.35em' }, gq)
+          };
+          o.a.textContent = first;
+          o.b.textContent = second;
+          return o;
+        }
+        var gH = el('g', null, scene);
+        var gN = el('g', null, scene);
+        var lab = {
+          gH: gH,
+          gN: gN,
+          top: label(gH, 'Carbon fibre', 'outer ply'),
+          inner: label(gH, 'Woven kenaf', 'inner plies'),
+          bot: label(gH, 'Carbon fibre', 'outer ply'),
+          all: label(gN, 'Woven kenaf', 'every ply')
+        };
+        lab.top.dot = el('circle', { r: 2, fill: '#2E3A46' }, lab.top.g);
+        lab.bot.dot = el('circle', { r: 2, fill: '#2E3A46' }, lab.bot.g);
+
+        L = { t: t, g: g, P: P, centre: centre, plies: plies, lab: lab, shadow: shadow, ex: ex, lx: lx, fs: fs, line2: line2, small: small };
+        apply();
+      }
+
+      /* ---------- draw one frame from state ---------- */
+      function place(o, y, line2) {
+        o.a.setAttribute('y', r(y));
+        o.b.setAttribute('y', r(y + line2));
+      }
+      function apply() {
+        if (!L) { return; }
+        var t = L.t, P = L.P, i;
+        var total = N * t;
+        for (i = 0; i < N - 1; i++) { total += L.g * st.gaps[i]; }
+        var y = [];
+        y[0] = L.centre - total / 2;
+        for (i = 1; i < N; i++) { y[i] = y[i - 1] + t + L.g * st.gaps[i - 1]; }
+
+        for (i = 0; i < N; i++) {
+          var ply = L.plies[i];
+          ply.g.setAttribute('transform', 'translate(0 ' + r(y[i]) + ')');
+          if (ply.carbon) {
+            ply.carbon.setAttribute('opacity', r(st.m));
+            ply.carbon.setAttribute('visibility', st.m <= 0.001 ? 'hidden' : 'visible');
+          }
+        }
+        L.shadow.setAttribute('transform', 'translate(0 ' + r(y[N - 1] + t + 6) + ')');
+
+        /* labels: anchors sit on the east corner of each ply */
+        var lab = L.lab, ex = L.ex, lx = L.lx;
+        var hybrid = mode === 'hybrid';
+        lab.gH.setAttribute('visibility', hybrid && st.labelA > 0.001 ? 'visible' : 'hidden');
+        lab.gN.setAttribute('visibility', !hybrid && st.labelA > 0.001 ? 'visible' : 'hidden');
+        lab.gH.setAttribute('opacity', r(st.labelA));
+        lab.gN.setAttribute('opacity', r(st.labelA));
+
+        var ay = [];
+        for (i = 0; i < N; i++) { ay[i] = y[i] + P.e[1] + t / 2; }
+        var x0 = ex + 4;
+        var bx = ex + (L.small ? 9 : 12);
+        var kx = ex + (L.small ? 15 : 20);
+        var mid = ay[2];
+        var sep = L.line2 + L.fs + (L.small ? 12 : 9);
+        var d;
+
+        if (hybrid) {
+          var lyT = Math.min(ay[0], mid - sep);
+          var lyB = Math.max(ay[N - 1], mid + sep);
+          lab.top.line.setAttribute('d', 'M' + r(x0) + ' ' + r(ay[0]) + 'L' + r(kx) + ' ' + r(lyT) + 'H' + r(lx - 6));
+          lab.top.dot.setAttribute('cx', r(x0)); lab.top.dot.setAttribute('cy', r(ay[0]));
+          place(lab.top, lyT, L.line2);
+          lab.bot.line.setAttribute('d', 'M' + r(x0) + ' ' + r(ay[N - 1]) + 'L' + r(kx) + ' ' + r(lyB) + 'H' + r(lx - 6));
+          lab.bot.dot.setAttribute('cx', r(x0)); lab.bot.dot.setAttribute('cy', r(ay[N - 1]));
+          place(lab.bot, lyB, L.line2);
+          d = '';
+          for (i = 1; i < N - 1; i++) { d += 'M' + r(x0) + ' ' + r(ay[i]) + 'H' + r(bx); }
+          d += 'M' + r(bx) + ' ' + r(ay[1]) + 'V' + r(ay[N - 2]) + 'M' + r(bx) + ' ' + r(mid) + 'H' + r(lx - 6);
+          lab.inner.line.setAttribute('d', d);
+          place(lab.inner, mid, L.line2);
+        } else {
+          d = '';
+          for (i = 0; i < N; i++) { d += 'M' + r(x0) + ' ' + r(ay[i]) + 'H' + r(bx); }
+          d += 'M' + r(bx) + ' ' + r(ay[0]) + 'V' + r(ay[N - 1]) + 'M' + r(bx) + ' ' + r(mid) + 'H' + r(lx - 6);
+          lab.all.line.setAttribute('d', d);
+          place(lab.all, mid, L.line2);
+        }
+      }
+
+      /* ---------- animation ---------- */
+      function tick(now) {
+        raf = 0;
+        if (!anim) { return; }
+        if (anim.t0 === null) { anim.t0 = now; }
+        var done = anim.fn(now - anim.t0);
+        if (done) { anim = null; rest(); apply(); return; }
+        apply();
+        raf = window.requestAnimationFrame(tick);
+      }
+      function play(fn) {
+        anim = { t0: null, fn: fn };
+        if (!raf) { raf = window.requestAnimationFrame(tick); }
+      }
+      function stop() {
+        anim = null;
+        if (raf) { window.cancelAnimationFrame(raf); raf = 0; }
+      }
+
+      /* build: plies at full colour, opened; they settle bottom first; labels come in last. 1.7 s. */
+      function intro(ms) {
+        for (var k = 0; k < N - 1; k++) {
+          var p = easeInOut(clamp((ms - 200 - (N - 2 - k) * 110) / 900));
+          st.gaps[k] = OPEN + (1 - OPEN) * p;
+        }
+        st.labelA = clamp((ms - 1300) / 400);
+        return ms >= 1700;
+      }
+
+      function switchTo(next) {
+        if (next === mode) { return; }
+        mode = next;
+        fig.setAttribute('data-nfl-mode', mode);
+        Array.prototype.forEach.call(buttons, function (bt) {
+          bt.setAttribute('aria-pressed', bt.getAttribute('data-nfl-set') === mode ? 'true' : 'false');
+        });
+        caption.textContent = COPY[mode].caption;
+        svg.setAttribute('aria-label', COPY[mode].label);
+        if (reduced()) { stop(); rest(); apply(); return; }
+        /* old labels go at once; plies re-colour; a short re-settle; new labels come in */
+        st.labelA = 0;
+        var g0 = st.gaps.slice(), m0 = st.m;
+        var target = mode === 'hybrid' ? 1 : 0;
+        play(function (ms) {
+          var pa = easeOut(clamp(ms / 260));
+          for (var k = 0; k < N - 1; k++) {
+            var open = g0[k] + (Math.max(g0[k], 1.3) - g0[k]) * pa;
+            var pb = easeInOut(clamp((ms - 300 - (N - 2 - k) * 50) / 480));
+            st.gaps[k] = open + (1 - open) * pb;
+          }
+          st.m = m0 + (target - m0) * easeInOut(clamp(ms / 320));
+          st.labelA = clamp((ms - 700) / 300);
+          return ms >= 1000;
+        });
+        apply();
+      }
+
+      Array.prototype.forEach.call(buttons, function (bt) {
+        bt.addEventListener('click', function () { switchTo(bt.getAttribute('data-nfl-set')); });
+      });
+
+      /* ---------- start ---------- */
+      svg.setAttribute('aria-label', COPY[mode].label);
+      if (reduced()) { rest(); } else { play(intro); }
+      build();
+      if (window.ResizeObserver) {
+        var lastW = stage.clientWidth;
+        new ResizeObserver(function () {
+          var w = stage.clientWidth;
+          if (w && (Math.abs(w - lastW) >= 0.5 || !L)) { lastW = w; build(); }
+        }).observe(stage);
+      } else {
+        window.addEventListener('resize', build);
+      }
+      /* Archivo arrives after first paint: measure the labels again with its metrics */
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(build);
+      }
+      if (reduceMq) {
+        var onMq = function () { if (reduced()) { stop(); rest(); apply(); } };
+        if (reduceMq.addEventListener) { reduceMq.addEventListener('change', onMq); }
+        else if (reduceMq.addListener) { reduceMq.addListener(onMq); }
+      }
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('figure.nf-laminate'), function (fig) {
+      if (fig.getAttribute('data-nfl-ready')) { return; }
+      fig.setAttribute('data-nfl-ready', '1');
+      init(fig);
+    });
+  })();
+  </script>
+</figure>
